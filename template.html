@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stock average calculator | Future Edge Group</title>
+<style>
+body{background:#f4f6f8;color:#113d42;font:16px/1.6 system-ui,sans-serif;margin:0}main{max-width:1100px;margin:auto;padding:4vw} h1{font:600 clamp(35px,5vw,58px)/1.15 Georgia,serif;letter-spacing:-.04em;margin:14px 0} main>p,footer{max-width:780px;margin:18px 0 30px}a{color:#006955} small{font-weight:650;text-transform:uppercase;letter-spacing:.1em}footer{margin-top:36px}
+/*STYLES*/
+</style>
+</head>
+<body>
+<main>
+<small>Future Edge Group · Portfolio tools</small>
+<h1>Stock average calculator</h1>
+<p>Compare the average price and the dollars at risk when you buy the same stock at different prices.</p>
+<noscript>Enable JavaScript to change inputs and save your results.</noscript>
+<div id="app"><!--APP--></div>
+<footer>
+<h2>How it works</h2>
+<p>Multiply shares by price for each purchase, add each fee and divide the total by the shares you still own. Enter purchases only, adjusted to the same split basis. The break-even quote covers a single exit fee. The last row is the purchase being compared.</p>
+<p>Illustrative USD example. No live quotes, taxes, dividends or sales. This is an educational calculation. Personal inputs stay on this device. Keep exported files private.</p>
+<a href="https://github.com/TheFutureEdge/stock-average-calculator">Source code</a> · <a href="https://ipulseai.com/tools/stock-average-calculator">Open on iPulse AI</a> · <a href="https://www.consumerfinance.gov/rules-policy/regulations/1030/a/">CFPB APY formula</a></footer>
+</main>
+<script type="module">
+/*LOGIC*/
+mountCalculator(document.getElementById('app'))
+</script>
+</body>
+</html>

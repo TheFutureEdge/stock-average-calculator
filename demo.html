@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stock average calculator | Future Edge Group</title>
+<style>
+body{background:#f4f6f8;color:#113d42;font:16px/1.6 system-ui,sans-serif;margin:0}main{max-width:1100px;margin:auto;padding:4vw} h1{font:600 clamp(35px,5vw,58px)/1.15 Georgia,serif;letter-spacing:-.04em;margin:14px 0} main>p,footer{max-width:780px;margin:18px 0 30px}a{color:#006955} small{font-weight:650;text-transform:uppercase;letter-spacing:.1em}footer{margin-top:36px}
+.stock-tool{--accent:#00695c;--ink:#103940;--mint:#a3efcf;display:grid;grid-template-columns:minmax(320px,0.82fr) minmax(0,1.45fr);gap:20px;color:#1a3141;color-scheme:light;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums;min-width:0}
+.stock-tool *{box-sizing:border-box}
+.stock-tool :is(p,h2,h3,dl,dd){margin:0;line-height:1.45}
+.stock-tool :is(h2,h3,caption){font:680 18px/1.35 system-ui,sans-serif;letter-spacing:-.015em}
+.stock-tool .wealth-controls,.stock-tool .wealth-chart,.stock-tool .wealth-scroll{border:1px solid #d8e2e7;border-radius:18px;background:white;min-width:0;box-shadow:0 5px 24px #172e4010}
+.stock-tool .wealth-controls{align-self:start;padding:clamp(15px,2vw,24px);display:grid;gap:18px}
+.stock-tool p,.stock-tool .wealth-axis{color:#506472;font-size:13px}
+.stock-tool :is(.wealth-scenarios,.wealth-actions,.wealth-legend){display:flex;flex-wrap:wrap;gap:8px}
+.stock-tool button{cursor:pointer;background:#fff;border:1px solid #9db2bd;border-radius:10px;color:var(--accent);padding:8px 11px;min-height:42px;font:650 13px/1.3 system-ui}
+.stock-tool button:hover{background:#eef4f6}
+.stock-tool button[data-export]{background:var(--accent);color:white;border-color:var(--accent);flex:1}
+.stock-tool button:disabled{opacity:.55;cursor:not-allowed}
+.stock-tool .wealth-fields{display:grid;gap:13px}
+.stock-tool label,.stock-tool .wealth-grid{font-size:14px;font-weight:630;display:grid;gap:6px;min-width:0}
+.stock-tool :is(input,textarea){min-width:0;width:100%;max-width:100%;font:500 16px/1.45 system-ui;padding:10px;border:1px solid #9db2bd;border-radius:9px;background:#f9fbfc;color:#152e40;resize:vertical;appearance:textfield}
+.stock-tool input::-webkit-inner-spin-button{appearance:none}
+.stock-tool :focus-visible{outline:3px solid #1175b0;outline-offset:2px}
+.stock-tool .wealth-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stock-tool .wealth-output,.stock-tool [data-results]{min-width:0}
+.stock-tool [data-results]{display:grid;gap:15px;grid-template-columns:minmax(0,1fr)}
+.stock-tool .wealth-lead{background:var(--ink);color:white;padding:clamp(18px,3vw,30px);border-radius:18px;overflow-wrap:anywhere}
+.stock-tool .wealth-lead h3,.stock-tool dt{font:520 14px/1.4 system-ui;color:#e5eff7}
+.stock-tool .wealth-lead>strong{display:block;font:630 clamp(28px,4.4vw,49px)/1.18 system-ui;letter-spacing:-.045em;color:var(--mint);margin:6px 0}
+.stock-tool .wealth-lead p{color:white;font-size:15px}
+.stock-tool dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px;border-top:1px solid #ffffff42;padding-top:16px}
+.stock-tool dd{font-size:17px;font-weight:620}
+.stock-tool .wealth-chart{padding:18px}
+.stock-tool .wealth-scroll{overflow:auto;max-height:365px}
+.stock-tool table{border-collapse:separate;border-spacing:0;font-size:13px;min-width:100%;white-space:nowrap;text-align:right;color:#213949}
+.stock-tool caption{text-align:left;padding:16px;position:sticky;left:0;width:max-content}
+.stock-tool :is(th,td){padding:11px 13px;border-top:1px solid #e3e9ec;text-align:right}
+.stock-tool th:first-child{text-align:left;position:sticky;left:0;background:white}
+.stock-tool thead th,.stock-tool thead th:first-child{position:sticky;top:0;background:#eaf0f4;z-index:1}
+.stock-tool thead th:first-child{z-index:2}
+.stock-tool .wealth-status{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.stock-tool .wealth-error{border-left:4px solid #b5471b;background:#fff3e8;color:#7c2e10;padding:18px}
+@media(max-width:800px){.stock-tool{grid-template-columns:minmax(0,1fr);gap:14px}.stock-tool .wealth-controls{gap:14px}.stock-tool .wealth-lead dl{grid-template-columns:1fr 1fr}}
+.stock-tool .stock-lots,.stock-tool ol,.stock-tool li{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.stock-tool .stock-row{display:grid;align-items:center;grid-template-columns:20px minmax(0,1fr) minmax(0,1fr) minmax(0,.8fr);gap:10px}
+.stock-tool .stock-row>span{width:22px;text-align:center;font-size:12px;background:#daefe9;border-radius:50%;color:#145e50;margin-top:24px;line-height:22px}
+.stock-tool .wealth-actions>button{flex:1 1 auto}
+.stock-tool ol{gap:16px;margin-top:18px}
+.stock-tool li{gap:5px}
+.stock-tool li>div:first-child{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 10px;font-size:14px;font-weight:580}
+.stock-tool li small{color:#465c63;letter-spacing:0;text-transform:none;font-size:13px;font-weight:450}
+.stock-tool .stock-track{height:9px;background:#edf2f3;border-radius:10px}
+.stock-tool .stock-track i{display:block;height:100%;border-radius:10px;background:#8798aa}
+.stock-tool .wealth-lead dd{color:white}
+@media(max-width:420px){.stock-tool label{font-size:13px}.stock-tool .stock-row{gap:6px}.stock-tool input{padding:8px}.stock-tool .wealth-lead dd{font-size:15px}}
+@media print{.stock-tool{display:block}.stock-tool button{display:none}.stock-tool .wealth-scroll{max-height:none}.stock-tool table{font-size:10px}.stock-tool :is(th,td){padding:3px}.stock-tool .wealth-lead,.stock-tool .wealth-lead *{color:black!important}}
+.stock-tool .wealth-lead dd{color:white}
+.stock-tool .wealth-chart p{margin-top:8px;font-size:14px}
+.stock-tool li:last-child .stock-track i{background:#008371}
+.stock-tool li:nth-last-child(2) .stock-track i{background:#285971}
+.stock-tool p,.stock-tool li{overflow-wrap:anywhere}
+.stock-tool .wealth-lead h3,.stock-tool .wealth-chart h3,.stock-tool h2{color:inherit}
+.stock-tool .stock-row{gap:6px}
+.stock-tool .stock-row input{padding-inline:6px}
+@media(max-width:390px){.stock-tool .stock-row{grid-template-columns:16px repeat(3,minmax(0,1fr))}.stock-tool .stock-row>span{width:16px}.stock-tool label{font-size:12px}}
+
+</style>
+</head>
+<body>
+<main>
+<small>Future Edge Group · Portfolio tools</small>
+<h1>Stock average calculator</h1>
+<p>Compare the average price and the dollars at risk when you buy the same stock at different prices.</p>
+<noscript>Enable JavaScript to change inputs and save your results.</noscript>
+<div id="app"><div class="stock-tool"><div class="wealth-controls"><h2>Enter your purchases</h2><p>Start with an example. Use one stock per calculation. Selecting an example replaces the inputs.</p><div class="wealth-scenarios"><button type="button" data-scenario="0">Lower price</button><button type="button" data-scenario="1">Higher price</button><button type="button" data-scenario="2">Fractional</button></div><div class="wealth-fields"><div class="stock-lots"><div class="stock-row" data-lot><span aria-hidden="true">1</span><label>Shares<input name="shares1" aria-label="Shares for purchase 1" type="number" inputmode="decimal" min="0" step="0.000001" autocomplete="off" required value="10"></label><label>Price ($)<input name="price1" aria-label="Price ($) for purchase 1" type="number" inputmode="decimal" min="0" step="0.0001" autocomplete="off" required value="100"></label><label>Fee ($)<input name="fee1" aria-label="Fee ($) for purchase 1" type="number" inputmode="decimal" min="0" step="0.01" autocomplete="off" required value="1"></label></div><div class="stock-row" data-lot><span aria-hidden="true">2</span><label>Shares<input name="shares2" aria-label="Shares for purchase 2" type="number" inputmode="decimal" min="0" step="0.000001" autocomplete="off" required value="30"></label><label>Price ($)<input name="price2" aria-label="Price ($) for purchase 2" type="number" inputmode="decimal" min="0" step="0.0001" autocomplete="off" required value="60"></label><label>Fee ($)<input name="fee2" aria-label="Fee ($) for purchase 2" type="number" inputmode="decimal" min="0" step="0.01" autocomplete="off" required value="1"></label></div></div><div class="wealth-actions"><button type="button" data-add>Add purchase</button><button type="button" data-remove>Remove last</button></div><label>Comparison price per share ($)<input name="marketPrice" aria-label="Comparison price per share ($)" type="number" inputmode="decimal" min="0" step="0.0001" autocomplete="off" required value="54"></label><label>Fee to sell the whole position ($)<input name="exitFee" aria-label="Fee to sell the whole position ($)" type="number" inputmode="decimal" min="0" step="0.01" autocomplete="off" required value="0"></label></div><div class="wealth-actions"><button type="button" data-export>Download CSV</button><button type="button" data-reset>Reset</button></div><p>Calculated on this device. The CSV contains your share counts, prices and fees.</p></div><div class="wealth-output"><div class="wealth-status" role="status" aria-atomic="true"></div><div data-results><div class="wealth-lead"><h3>Average cost per share</h3><strong>$70.05</strong><p>$2,802.00 paid for 40 shares, including $2.00 in purchase fees.</p><dl><div><dt>Break-even price</dt><dd>$70.05</dd></div><div><dt>Market value</dt><dd>$2,160.00</dd></div><div><dt>Net gain or loss</dt><dd>-$642.00</dd></div></dl></div><div class="wealth-chart"><h3>What changed with the last purchase?</h3><p>The last purchase adds $1,801.00 to your cost. The average moves from $100.10 to $70.05. At the comparison price, the net result changes by -$181.00.</p><ol><li><div><span>Paid before last buy</span><b>$1,001.00</b></div><div class="stock-track"><i style="width:35.7245%"></i></div></li><li><div><span>Total paid</span><b>$2,802.00</b></div><div class="stock-track"><i style="width:100.0000%"></i></div></li><li><div><span>Value at $54</span><b>$2,160.00</b></div><div class="stock-track"><i style="width:77.0878%"></i></div></li></ol></div><div class="wealth-scroll" tabindex="0" role="region" aria-label="Purchase details"><table><caption>After each purchase</caption><thead><tr><th scope="col">Buy</th><th scope="col">Shares</th><th scope="col">Total paid</th><th scope="col">Average</th><th scope="col">Break-even</th><th scope="col">Net result</th></tr></thead><tbody><tr><th scope="row">1</th><td>10</td><td>$1,001.00</td><td>$100.10</td><td>$100.10</td><td>-$461.00</td></tr><tr><th scope="row">2</th><td>40</td><td>$2,802.00</td><td>$70.05</td><td>$70.05</td><td>-$642.00</td></tr></tbody></table></div><p>Each row uses the same comparison price of $54 and one exit fee of $0.00. Break-even rounds up to a whole cent. A lower average can still leave you with more dollars at risk.</p></div></div></div></div>
+<footer>
+<h2>How it works</h2>
+<p>Multiply shares by price for each purchase, add each fee and divide the total by the shares you still own. Enter purchases only, adjusted to the same split basis. The break-even quote covers a single exit fee. The last row is the purchase being compared.</p>
+<p>Illustrative USD example. No live quotes, taxes, dividends or sales. This is an educational calculation. Personal inputs stay on this device. Keep exported files private.</p>
+<a href="https://github.com/TheFutureEdge/stock-average-calculator">Source code</a> · <a href="https://ipulseai.com/tools/stock-average-calculator">Open on iPulse AI</a> · <a href="https://www.consumerfinance.gov/rules-policy/regulations/1030/a/">CFPB APY formula</a></footer>
+</main>
+<script type="module">
+// Decimal inputs are checked before converting to exact, scaled BigInt units.
+const million = 1000000n
+const costScale = 100000000n // microshares x $0.0001, expressed in cents
+const nearest = (value, unit) => (value + unit / 2n) / unit
+function units(value, scale, upper, zero, message) {
+  const scaled = Math.round(value * scale)
+  if (!Number.isFinite(value) || value > upper || value < 0 || (!zero && scaled === 0) ||
+      scaled / scale !== value) throw new RangeError(message)
+  return BigInt(scaled)
+}
+const fee = value => units(value, 100, 100000, true, 'Use fees from $0 to $100,000 with up to two decimals.')
+const quote = (value, zero) => units(value, 10000, 10000000, zero,
+  zero ? 'Enter a comparison price from $0 to $10 million with up to four decimals.' :
+  'Each purchase needs a positive price up to $10 million, with up to four decimals.')
+function cents(value) {
+  if (value > 99999999999999n) throw new RangeError('Use a smaller position or price. Dollar totals must be below $1 trillion.')
+  return Number(value)
+}
+
+function calculate({ purchases, marketPrice, exitFee = 0 }) {
+  if (!Array.isArray(purchases) || !purchases.length || purchases.length > 20)
+    throw new RangeError('Enter 1 to 20 purchases of one stock.')
+  const spot = quote(marketPrice, true)
+  const exit = fee(exitFee)
+  let quantity = 0n, cost = 0n, fees = 0n
+  const rows = Array.from(purchases, (purchase, i) => {
+    const qty = units(purchase?.shares, 1000000, 10000000, false,
+      'Enter positive shares up to 10 million per purchase, with up to six decimals.')
+    const price = quote(purchase?.price, false)
+    const paid = fee(purchase.fee === undefined ? 0 : purchase.fee)
+    const principal = nearest(price * qty, costScale)
+    if (principal === 0n) throw new RangeError('Each purchase must round to at least one cent before fees.')
+    quantity += qty
+    cost += principal + paid
+    fees += paid
+    const value = nearest(spot * quantity, costScale)
+    const average = nearest(cost * million, quantity)
+    // A whole-cent quote that covers cost plus one sale fee before rounding proceeds.
+    const breakEven = ((cost + exit) * million + quantity - 1n) / quantity
+    return { purchase: i + 1, shares: purchase.shares, price: purchase.price, feeCents: Number(paid),
+      purchaseCents: cents(principal + paid), totalShares: Number(quantity) / 1e6,
+      costCents: cents(cost), feesCents: Number(fees), averageCents: cents(average),
+      breakEvenCents: cents(breakEven), valueCents: cents(value), profitCents: Number(value - cost - exit) }
+  })
+  return { rows, marketPrice, exitFeeCents: Number(exit), current: rows.at(-1), prior: rows.at(-2) ?? null }
+}
+
+function toCsv(plan) {
+  const usd = cents => (cents / 100).toFixed(2)
+  const header = 'Purchase,Shares,Price USD,Buy fee USD,Purchase cost USD,Total shares,Total paid USD,Average USD,Break-even USD,Comparison price USD,Exit fee USD,Value USD,Net gain or loss USD'
+  const data = plan.rows.map(r => [r.purchase, r.shares, r.price, usd(r.feeCents), usd(r.purchaseCents),
+    r.totalShares, usd(r.costCents), usd(r.averageCents), usd(r.breakEvenCents), plan.marketPrice,
+    usd(plan.exitFeeCents), usd(r.valueCents), usd(r.profitCents)].join(','))
+  return [header, ...data, ''].join('\r\n')
+}
+
+
+
+const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' })
+const money = cents => usd.format(cents / 100)
+const examples = [
+  ['Lower price', 54, 0, [[10,100,1],[30,60,1]]],
+  ['Higher price', 56, 2, [[20,32,0],[5,45,0],[5,55,0]]],
+  ['Fractional', 180, 1, [[0.25,198,0.5],[0.75,176,0.5],[1.5,165,0]]],
+]
+function example(i) {
+  const [,marketPrice,exitFee,rows] = examples[i]
+  return { marketPrice, exitFee, purchases: rows.map(([shares,price,fee]) => ({shares,price,fee})) }
+}
+function field(name, label, value, step) {
+  return '<label>' + label + '<input name="' + name + '" aria-label="' + label + (name.match(/\d+$/) ? ' for purchase ' + name.match(/\d+$/)[0] : '') +
+    '" type="number" inputmode="decimal" min="0" step="' + step + '" autocomplete="off" required value="' + value + '"></label>'
+}
+function purchaseFields({shares,price,fee}, i) {
+  const n = i+1
+  return '<div class="stock-row" data-lot><span aria-hidden="true">' + n + '</span>' +
+    field('shares'+n,'Shares',shares,0.000001) + field('price'+n,'Price ($)',price,0.0001) +
+    field('fee'+n,'Fee ($)',fee,0.01) + '</div>'
+}
+function controls(data) {
+  return '<div class="stock-lots">' + data.purchases.map(purchaseFields).join('') + '</div>' +
+    '<div class="wealth-actions"><button type="button" data-add>Add purchase</button><button type="button" data-remove>Remove last</button></div>' +
+    field('marketPrice','Comparison price per share ($)',data.marketPrice,0.0001) + field('exitFee','Fee to sell the whole position ($)',data.exitFee,0.01)
+}
+function schedule({current,prior,rows,marketPrice,exitFeeCents}) {
+  const metric = (label,value) => '<div><dt>' + label + '</dt><dd>' + value + '</dd></div>'
+  const scale = Math.max(current.costCents, current.valueCents, 1)
+  const bar = (name,value) => '<li><div><span>' + name + '</span><b>' + money(value) +
+    '</b></div><div class="stock-track"><i style="width:' + (value/scale*100).toFixed(4) + '%"></i></div></li>'
+  const table = rows.map(r => '<tr><th scope="row">' + r.purchase + '</th>' + [r.totalShares,money(r.costCents),money(r.averageCents),
+    money(r.breakEvenCents),money(r.profitCents)].map(v=>'<td>'+v+'</td>').join('') + '</tr>').join('')
+  const delta = prior ? current.profitCents-prior.profitCents : 0
+  const comparison = prior ? 'The last purchase adds ' + money(current.purchaseCents) + ' to your cost. The average moves from ' +
+    money(prior.averageCents) + ' to ' + money(current.averageCents) + '. At the comparison price, the net result ' +
+    (delta ? 'changes by ' + money(delta) : 'stays the same') + '.' : 'Add another purchase to compare how it changes your average and net result.'
+  return '<div class="wealth-lead"><h3>Average cost per share</h3><strong>' + money(current.averageCents) +
+    '</strong><p>' + money(current.costCents) + ' paid for ' + current.totalShares + ' shares, including ' + money(current.feesCents) + ' in purchase fees.</p><dl>' +
+    metric('Break-even price',money(current.breakEvenCents)) + metric('Market value',money(current.valueCents)) + metric('Net gain or loss',money(current.profitCents)) +
+    '</dl></div><div class="wealth-chart"><h3>What changed with the last purchase?</h3><p>' + comparison + '</p><ol>' +
+    (prior ? bar('Paid before last buy',prior.costCents) : '') + bar('Total paid',current.costCents) + bar('Value at $'+marketPrice,current.valueCents) +
+    '</ol></div><div class="wealth-scroll" tabindex="0" role="region" aria-label="Purchase details"><table><caption>After each purchase</caption>' +
+    '<thead><tr><th scope="col">Buy</th><th scope="col">Shares</th><th scope="col">Total paid</th><th scope="col">Average</th><th scope="col">Break-even</th><th scope="col">Net result</th></tr></thead><tbody>' +
+    table + '</tbody></table></div><p>Each row uses the same comparison price of $' + marketPrice + ' and one exit fee of ' + money(exitFeeCents) +
+    '. Break-even rounds up to a whole cent. A lower average can still leave you with more dollars at risk.</p>'
+}
+function renderCalculator() {
+  return '<div class="stock-tool"><div class="wealth-controls"><h2>Enter your purchases</h2>' +
+    '<p>Start with an example. Use one stock per calculation. Selecting an example replaces the inputs.</p>' +
+    '<div class="wealth-scenarios">' + examples.map(([title],i) => '<button type="button" data-scenario="' + i + '">' + title + '</button>').join('') +
+    '</div><div class="wealth-fields">' + controls(example(0)) + '</div>' +
+    '<div class="wealth-actions"><button type="button" data-export>Download CSV</button><button type="button" data-reset>Reset</button></div>' +
+    '<p>Calculated on this device. The CSV contains your share counts, prices and fees.</p></div>' +
+    '<div class="wealth-output"><div class="wealth-status" role="status" aria-atomic="true"></div>' +
+    '<div data-results>' + schedule(calculate(example(0))) + '</div></div></div>'
+}
+
+function mountCalculator(root) {
+  const find = selector => root.querySelector(selector)
+  const result = find('[data-results]')
+  const status = find('[role=status]')
+  const download = find('[data-export]')
+  const count = () => root.querySelectorAll('[data-lot]').length
+  const input = name => find('[name="' + name + '"]')
+  function update() {
+    find('[data-add]').disabled = count() >= 20
+    find('[data-remove]').disabled = count() <= 1
+    let plan
+    try {
+      const purchases = Array.from({ length: count() }, (_,i) => ({
+        shares: input('shares' + (i + 1)).valueAsNumber,
+        price: input('price' + (i + 1)).valueAsNumber,
+        fee: input('fee' + (i + 1)).valueAsNumber,
+      }))
+      plan = calculate({ purchases, marketPrice: input('marketPrice').valueAsNumber, exitFee: input('exitFee').valueAsNumber })
+    } catch (error) {
+      if (!(error instanceof RangeError)) throw error
+      download.disabled = true
+      const message = document.createElement('p')
+      message.className = 'wealth-error'
+      message.textContent = status.textContent = error.message
+      result.replaceChildren(message)
+      return
+    }
+    download.disabled = false
+    // Render validated numbers only. Never insert raw field values.
+    result.innerHTML = schedule(plan)
+    status.textContent = 'Average cost ' + money(plan.current.averageCents) + '. Net result ' + money(plan.current.profitCents)
+    return plan
+  }
+  function click(event) {
+    const b = event.target.closest('button')
+    if (!b || !root.contains(b) || b.disabled) return
+    if (b === download) {
+      const plan = update()
+      if (!plan) return
+      const link = document.createElement('a')
+      link.href = URL.createObjectURL(new Blob([toCsv(plan)], { type: 'text/csv;charset=utf-8' }))
+      link.download = 'stock-average-calculator.csv'
+      link.click()
+      setTimeout(() => URL.revokeObjectURL(link.href), 1000)
+      return
+    }
+    if (b.hasAttribute('data-add')) {
+      find('.stock-lots').insertAdjacentHTML('beforeend', purchaseFields({shares: '', price: '', fee: 0}, count()))
+      input('shares' + count()).focus()
+    } else if (b.hasAttribute('data-remove')) {
+      find('.stock-lots').lastElementChild.remove()
+      if (count() === 1) find('[data-add]').focus()
+    } else if (b.hasAttribute('data-reset') || b.hasAttribute('data-scenario')) {
+      find('.wealth-fields').innerHTML = controls(example(Number(b.dataset.scenario ?? 0)))
+    } else return
+    update()
+  }
+  root.addEventListener('input', update)
+  root.addEventListener('click', click)
+  update()
+  return () => {
+    root.removeEventListener('input', update)
+    root.removeEventListener('click', click)
+  }
+}
+
+mountCalculator(document.getElementById('app'))
+</script>
+</body>
+</html>
