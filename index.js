@@ -47,9 +47,10 @@ export function calculate({ purchases, marketPrice, exitFee = 0 }) {
 
 export function toCsv(plan) {
   const usd = cents => (cents / 100).toFixed(2)
+  const price = n => Number(n.toLocaleString('en-US',{useGrouping:false, maximumFractionDigits:2}))
   const header = 'Purchase,Shares,Price USD,Buy fee USD,Purchase cost USD,Total shares,Total paid USD,Average USD,Break-even USD,Comparison price USD,Exit fee USD,Value USD,Net gain or loss USD'
-  const data = plan.rows.map(r => [r.purchase, r.shares, r.price, usd(r.feeCents), usd(r.purchaseCents),
-    r.totalShares, usd(r.costCents), usd(r.averageCents), usd(r.breakEvenCents), plan.marketPrice,
+  const data = plan.rows.map(r => [r.purchase, r.shares, price(r.price), usd(r.feeCents), usd(r.purchaseCents),
+    r.totalShares, usd(r.costCents), usd(r.averageCents), usd(r.breakEvenCents), price(plan.marketPrice),
     usd(plan.exitFeeCents), usd(r.valueCents), usd(r.profitCents)].join(','))
   return [header, ...data, ''].join('\r\n')
 }

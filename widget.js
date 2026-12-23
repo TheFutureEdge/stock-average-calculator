@@ -41,10 +41,10 @@ function schedule({current,prior,rows,marketPrice,exitFeeCents}) {
     '</strong><p>' + money(current.costCents) + ' paid for ' + current.totalShares + ' shares, including ' + money(current.feesCents) + ' in purchase fees.</p><dl>' +
     metric('Break-even price',money(current.breakEvenCents)) + metric('Market value',money(current.valueCents)) + metric('Net gain or loss',money(current.profitCents)) +
     '</dl></div><div class="wealth-chart"><h3>What changed with the last purchase?</h3><p>' + comparison + '</p><ol>' +
-    (prior ? bar('Paid before last buy',prior.costCents) : '') + bar('Total paid',current.costCents) + bar('Value at $'+marketPrice,current.valueCents) +
+    (prior ? bar('Paid before last buy',prior.costCents) : '') + bar('Total paid',current.costCents) + bar('Value at '+usd.format(marketPrice),current.valueCents) +
     '</ol></div><div class="wealth-scroll" tabindex="0" role="region" aria-label="Purchase details"><table><caption>After each purchase</caption>' +
     '<thead><tr><th scope="col">Buy</th><th scope="col">Shares</th><th scope="col">Total paid</th><th scope="col">Average</th><th scope="col">Break-even</th><th scope="col">Net result</th></tr></thead><tbody>' +
-    table + '</tbody></table></div><p>Each row uses the same comparison price of $' + marketPrice + ' and one exit fee of ' + money(exitFeeCents) +
+    table + '</tbody></table></div><p>Each row uses the same comparison price of ' + usd.format(marketPrice) + ' and one exit fee of ' + money(exitFeeCents) +
     '. Break-even rounds up to a whole cent. A lower average can still leave you with more dollars at risk.</p>'
 }
 export function renderCalculator() {

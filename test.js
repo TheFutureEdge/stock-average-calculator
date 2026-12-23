@@ -79,3 +79,12 @@ test('compare raw model results with a pinned scenario without changing either',
   for (const r of scenarioChanges(current, current)) assert.equal(r.change, r.value === null ? null : 0)
   assert.equal(JSON.stringify(current), original)
 })
+
+test('CSV rounds sub-cent price columns but keeps fractional shares', () => {
+  const plan = calculate({purchases:[{shares:1.23456,price:10.4567,fee:0}],marketPrice:12.3456,exitFee:0})
+  const row = toCsv(plan).trim().split('\r\n')[1].split(',')
+  assert.equal(row[1], '1.23456')
+  assert.equal(row[2], '10.46')
+  assert.equal(row[9], '12.35')
+  assert.equal(plan.marketPrice, 12.3456)
+})

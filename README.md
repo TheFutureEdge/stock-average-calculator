@@ -1,8 +1,10 @@
 # Stock average calculator
 
+[Use the calculator on iPulse AI](https://ipulseai.com/tools/stock-average-calculator)
+
 How does another purchase change your average cost and your potential loss? Compare the same holding with and without the last purchase at a price you choose. Use fractional shares, enter each trade's fees and export the running totals as CSV.
 
-[Download the offline demo](https://github.com/TheFutureEdge/stock-average-calculator/releases/download/v1.1.0/demo.html) and open it in a browser. The calculator needs no account, network connection, dependencies or market data. It saves nothing unless you download the CSV.
+[Download the offline demo](https://github.com/TheFutureEdge/stock-average-calculator/releases/download/v1.1.1/demo.html) and open it in a browser. The calculator needs no account, network connection, dependencies or market data. It saves nothing unless you download the CSV.
 
 ![Worked example with two purchases](https://github.com/TheFutureEdge/stock-average-calculator/releases/download/v1.0.0/example.png)
 
@@ -63,3 +65,7 @@ const cleanup = mountCalculator(root)
 Run `npm run build` after changes to regenerate `demo.html`. Run `npm test` to check the calculations, exports, generated positions and offline example. Use `npm pack` to create the distribution archive with TypeScript declarations.
 
 [MIT license](LICENSE) · [Security and maintenance](SECURITY.md)
+
+## Display precision
+
+Monetary results and exported dollar amounts use at most two decimal places. The model retains calculation precision internally.

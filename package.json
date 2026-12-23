@@ -1,6 +1,6 @@
 {
   "name": "@thefutureedge/stock-average-calculator",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Weighted purchase prices, per-trade fees and break-even for fractional shares. Compare the last purchase with skipping it. Includes an offline widget and CSV export.",
   "license": "MIT",
   "type": "module",
