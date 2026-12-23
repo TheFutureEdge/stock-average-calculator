@@ -53,3 +53,20 @@ export function toCsv(plan) {
     usd(plan.exitFeeCents), usd(r.valueCents), usd(r.profitCents)].join(','))
   return [header, ...data, ''].join('\r\n')
 }
+// Turn the exact model output into comparable metrics without parsing display text.
+export function scenarioChanges(current, pinned) {
+  function values(r) {
+    return [
+      ['Amount invested', r.current.costCents / 100, '$'],
+      ['Average price', r.current.averageCents / 100, '$'],
+      ['Break-even price', r.current.breakEvenCents / 100, '$'],
+      ['Sale gain or loss', r.current.profitCents / 100, '$']
+    ]
+  }
+  const saved = pinned ? values(pinned) : []
+  return values(current).map(([label, value, unit], i) => {
+    const before = saved[i]?.[1] ?? null
+    const change = before === null || value === null ? null : value - before
+    return { label, unit, before, value, change }
+  })
+}

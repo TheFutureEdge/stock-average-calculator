@@ -2,9 +2,19 @@
 
 How does another purchase change your average cost and your potential loss? Compare the same holding with and without the last purchase at a price you choose. Use fractional shares, enter each trade's fees and export the running totals as CSV.
 
-[Download the offline demo](https://github.com/TheFutureEdge/stock-average-calculator/releases/download/v1.0.0/demo.html) and open it in a browser. The calculator needs no account, network connection, dependencies or market data. It saves nothing unless you download the CSV.
+[Download the offline demo](https://github.com/TheFutureEdge/stock-average-calculator/releases/download/v1.1.0/demo.html) and open it in a browser. The calculator needs no account, network connection, dependencies or market data. It saves nothing unless you download the CSV.
 
 ![Worked example with two purchases](https://github.com/TheFutureEdge/stock-average-calculator/releases/download/v1.0.0/example.png)
+
+## Compare two scenarios
+
+Select **Pin these results** and edit your assumptions. Add a purchase or change the exit price to see the effect on your cost and total risk.
+The comparison stays in memory until you clear it or leave the calculator.
+The download still describes the current plan. The module also exports
+`scenarioChanges(current, pinned)` for comparing two calculation results.
+It returns the value, the previous figure and the signed change. A missing
+checkpoint has no numeric change. Dollar amounts use dollars even when
+the underlying model represents a value in cents.
 
 ## Try the model
 
